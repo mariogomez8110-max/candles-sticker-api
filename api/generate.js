@@ -26,7 +26,7 @@ export default async function handler(req, res) {
         'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'dall-e-3',
+        model: 'gpt-image-2',
         prompt: `Sticker navideño para vela. Diseño: ${prompt}. Fondo transparente, estilo elegante.`,
         n: 1,
         size: '1024x1024'
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
       console.error('OpenAI error:', JSON.stringify(data));
       return res.status(500).json({ error: 'OpenAI: ' + (data.error && data.error.message ? data.error.message : 'error desconocido') });
     }
-    const imageUrl = data.data[0].url;
+    const imageUrl = 'data:image/png;base64,' + data.data[0].b64_json;
     res.status(200).json({ imageUrl, attemptsLeft: 2 - attempts[sessionId] });
   } catch (error) {
     res.status(500).json({ error: 'Error generando imagen' });
