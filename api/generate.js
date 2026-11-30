@@ -34,6 +34,10 @@ export default async function handler(req, res) {
     });
 
     const data = await response.json();
+        if (!response.ok) {
+      console.error('OpenAI error:', JSON.stringify(data));
+      return res.status(500).json({ error: 'OpenAI: ' + (data.error && data.error.message ? data.error.message : 'error desconocido') });
+    }
     const imageUrl = data.data[0].url;
     res.status(200).json({ imageUrl, attemptsLeft: 2 - attempts[sessionId] });
   } catch (error) {
