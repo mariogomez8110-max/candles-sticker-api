@@ -28,7 +28,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: 'gpt-image-2',
           quality: 'medium',
-        prompt: `Sticker navideño para vela. Diseño: ${prompt}. Fondo transparente, estilo elegante.`,
+        prompt: `Sticker navideño circular para tapa de vela. Diseño: ${prompt}. Composición redonda completa, con el dibujo centrado y llenando todo el círculo, con fondo propio de color suave, sin recortes en los bordes, estilo elegante.`,
         n: 1,
         size: '1024x1024'
       })
