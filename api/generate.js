@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   // Controlar intentos: máximo 2 por sesión
   const attempts = global.attempts || {};
   const count = attempts[sessionId] || 0;
-  if (count >= 3) {
+  if (count >= 50) {
     return res.status(429).json({ error: 'Límite de 3 intentos alcanzado' });
   }
   attempts[sessionId] = count + 1;
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'OpenAI: ' + (data.error && data.error.message ? data.error.message : 'error desconocido') });
     }
     const imageUrl = 'data:image/png;base64,' + data.data[0].b64_json;
-    res.status(200).json({ imageUrl, attemptsLeft: 3 - attempts[sessionId] });
+    res.status(200).json({ imageUrl, attemptsLeft: 50 - attempts[sessionId] });
   } catch (error) {
     res.status(500).json({ error: 'Error generando imagen' });
   }
